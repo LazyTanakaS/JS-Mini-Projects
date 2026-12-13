@@ -22,6 +22,14 @@ document.addEventListener("DOMContentLoaded", function () {
 function addTask() {
   const newTask = todoInput.value.trim();
   if (newTask !== "") {
+    const isDuplicate = todo.some(
+      (item) => item.text.trim().toLowerCase() === newTask.toLowerCase()
+    );
+
+    if (isDuplicate) {
+      alert("This task is already in the list!");
+      return;
+    }
     todo.push({
       text: newTask,
       disabled: false,
@@ -43,15 +51,19 @@ function displayTask() {
         <p id="todo-${index}" class="${
       item.disabled ? "disabled" : ""
     }" onclick="editTask(${index})">${item.text}</p>
+        <button type="button" class="delete-task-btn">✕</button>
     </div>
 `;
     li.querySelector(".todo-checkbox").addEventListener("change", () => {
       toggleTask(index);
     });
+    li.querySelector(".delete-task-btn").addEventListener("click", () => {
+      deleteTask(index);
+    });
     todolist.appendChild(li);
   });
 
-  updateCouner();
+  updateCounter();
 }
 
 function updateCounter() {
@@ -74,8 +86,18 @@ function editTask(index) {
   inputElement.addEventListener("blur", function () {
     const updatedText = inputElement.value.trim();
     if (updatedText) {
-      todo[index].text = updatedText;
-      saveToLocalStorage();
+      const isDuplicate = todo.some(
+        (item, i) =>
+          i !== index &&
+          item.text.trim().toLowerCase() === updatedText.toLowerCase()
+      );
+      
+      if (isDuplicate) {
+        alert("This task is already in the list!");
+      } else {
+        todo[index].text = updatedText;
+        saveToLocalStorage();
+      }
     }
 
     displayTask();
@@ -96,6 +118,12 @@ function toggleTask(index) {
 
 function deleteAllTask() {
   todo = [];
+  saveToLocalStorage();
+  displayTask();
+}
+
+function deleteTask(index) {
+  todo.splice(index, 1);
   saveToLocalStorage();
   displayTask();
 }

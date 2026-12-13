@@ -10,7 +10,7 @@
 .container {
   max-width: 50%;
   margin: 0 auto;
-  padding: 16 24px;
+  padding: 16px 24px;
 }
 
 /* List style */
@@ -119,8 +119,8 @@ h1 {
 ul {
   padding: 0;
   margin: 0;
-  overflow: scroll;k
-  max-height: 650pxp;
+  overflow: scroll;
+  max-height: 650px;
 }
 
 .counter-container {
@@ -157,4 +157,21 @@ ul {
 .edit-input:focus {
   outline: none;
   border-color: #8b84ff;
+}
+
+.delete-task-btn {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #a0a0b8;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.delete-task-btn:hover {
+  background-color: #ff4d6d;
+  color: #fff;
 }
